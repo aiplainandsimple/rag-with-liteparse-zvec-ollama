@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ondevice-zvec-rag"
+version = "0.1.0"
+description = "On-device RAG CLI using Zvec and Ollama"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "zvec",
+  "ollama",
+  "rich",
+]
+
+[project.scripts]
+rag = "ondevice_rag.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest",
+]
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
